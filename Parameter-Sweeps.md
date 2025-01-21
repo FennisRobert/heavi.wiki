@@ -36,3 +36,18 @@ First we create a `ParameterSweep` object which will manage the proper initializ
 After creating the `Param` objects we pass them to the parameter sweep object using the `.add_dimension(*Params)` method. This appends the sweep variables to the same dimension. Each `Param` object in the dimension argument must have the same size.
 
 After passing the parameters we use the `.iterate()` method of the `ParameterSweep` class to initiate the parameter sweep. The iterator method will set the `Param` sweep values under water upon each iteration. Underwater it uses the `.set_index(i)` method and `initialize()` on the `Param` object to choose which parameter index is used and then initializes the final value under water.
+
+### Method Chaining
+The `ParameterSweep` class also has a convenience method for generating Param objects. For the above example the following would be equivalent.
+
+```python
+
+sweep = hv.ParameterSweep()
+Rs = hv.Param.lin(50,100,10)
+Ls = hv.Param.lin(1e-9,5e-9,10)
+
+# or
+
+Rs, Ls = sweep.lin(50,100).lin(1e-9,5e-9).add(10)
+```
+What this notation does is define two linear sweep ranges from some start to end value and then adds them as a dimension in 10 steps. 
