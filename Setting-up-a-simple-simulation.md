@@ -57,4 +57,22 @@ def fixed_function(f: np.ndarray) -> np.ndarray:
     return 50*np.ones_like(f)
 
 ```
+You can simply pass these functions and component values. Underwater, heavi will put these into a so called `SimValue` class object. A characteristic of this class is that the compiler assumes that it can call it with the frequency axis as argument and get the value in return. In another tutorial on parameter sweeps and random modelling you can see that you can do many more things. A general feature of `SimValue` class objects is that you can postpone the evaluation of the actual used value to a later stage to enable things like parameter sweeps. 
 
+## Running Simulations
+
+After setting up a simulation you can simply run the simulation using the `.run_sparameter_analysis()` method by passing a frequency array as your argument.
+
+```python
+f = np.linspace(1e9,10e9,1001)
+Sparams = model.run_sparameter_analysis(f)
+```
+__important:__ *Running an S-parameter analysis for the first time after installing takes a lot of time because the simulation code must first compile the solver using Numba. After the first time, the compiled function is cached which will then go much much faster.*
+
+This simulation will return an `SParameter` class object. This is simply a container for the 3 dimensional numpy array plus the frequency axis. It also contains convenient attributes such as `Sparams.S21` to quickly gain access to the S21 parameter.
+
+Plotting is also made easy using the build in `hv.plot_s_parameters()' function:
+
+```python
+hf.plot_s_parameters(f, [Sparams.S11, Sparams.S21], labels=["S11","S21"], linestyles=["-","-"], colorcycle=[0,1])
+```
