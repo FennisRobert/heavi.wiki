@@ -58,7 +58,7 @@ A simple example of a resistor component would look as following.
 
 ```python
 
-class CustomResistor:
+class CustomResistor(BaseComponent):
 
     def __init__(self, Rvalue: float):
          super().__init__()
