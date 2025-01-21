@@ -81,7 +81,7 @@ The reason that SimValue doesn't default to this implementation is to prevent un
 ## Inverse method
 The inverse method is the exact same as the negative method but instead it returns one divided by the SimValue instead of the negative. This is necessary because this is used when SimValues are used in defining the impedance values as everything is eventually mapped to admittance values.
 
-__important:__ *In later versions of heavi, the SimValue class will be split into a base class implementing this default behavior and a specific class for scalar values. In this case, a user wouldn't have to be forced to implement the negative and inverse function.
+__important:__ *In later versions of heavi, the SimValue class will be split into a base class implementing this default behavior and a specific class for scalar values. In this case, a user wouldn't have to be forced to implement the negative and inverse function.*
 
 
     
