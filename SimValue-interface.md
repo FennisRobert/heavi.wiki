@@ -66,7 +66,7 @@ The `__call__` dunder method is used to eventually generate a value given an arr
 Implement the __repr__ method to instruct the class how to display itself in the terminal.
 
 ## Negative method
-Implementing the negative method is very important for proper functioning of heavi. It may not necessarily be used but it will be used if properties are used to define impedances or admittances. For this reason, the SimValue class object must have a method to return a version of itself that returns the same value but negative. A safe implementation of this that would always work safely could be this:
+Implementing the negative method is very important for proper functioning of heavi. It may not necessarily be used but it will be used if properties are used to define impedances or admittances. For this reason, the SimValue class object must have a method to return a version of itself that returns the same value but negative. A safe implementation of this that would always work is this:
 
 ```python
 
