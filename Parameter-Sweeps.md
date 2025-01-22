@@ -3,7 +3,7 @@ Parameter sweeps are very flexibly integrated into Heavi using the `SimValue` cl
 
 ### Test Case
 We consider a simple two port network with 3 components. A resistor, an inductor and a capacitor.
-We want to perform a parameter sweep across two dimensions. First the resistor and inductor value are paired along the same sweep dimension. The resistor will vary in values from 50 to 100 ohms in 10 steps. The inductor will vary from 1nH to 5nH in the same 10 steps (this must be the case). The second dimension considers the capacitor that will vary from 1pF to 20pF in 20 steps. We want to simulate all combinations of the resistor/inductor value pairs with the capacitor value pairs (10 times 20 = 200 variations).
+We want to perform a parameter sweep across two dimensions. First the resistor and inductor value are paired along the same sweep dimension. The resistor will vary in values from 50 to 100 ohms in 10 steps. The inductor will vary from 1nH to 5nH in the same 10 steps (this must be the case). The second dimension considers the capacitor that will vary from 1pF to 20pF in 20 steps. We want to simulate all combinations of the resistor/inductor value pairs with the capacitor values (10 times 20 = 200 variations).
 
 ```python
 import heavi as hv
@@ -42,12 +42,17 @@ The `ParameterSweep` class also has a convenience method for generating Param ob
 
 ```python
 
+# Initialize sweep
 sweep = hv.ParameterSweep()
+
+# Method 1.
 Rs = hv.Param.lin(50,100,10)
 Ls = hv.Param.lin(1e-9,5e-9,10)
+sweep.add_dimension(Rs,Ls)
 
-# or
+# or Method 2
 
 Rs, Ls = sweep.lin(50,100).lin(1e-9,5e-9).add(10)
+
 ```
 What this notation does is define two linear sweep ranges from some start to end value and then adds them as a dimension in 10 steps. 
