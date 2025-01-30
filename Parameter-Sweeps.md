@@ -1,5 +1,5 @@
 # Setting up Parameter Sweeps
-Parameter sweeps are very flexibly integrated into Heavi using the `SimValue` class as a basis. First lets look at a basic example and then explain what happens.
+Parameter sweeps are very flexibly integrated into Heavi using the `SimParam` class as a basis. First lets look at a basic example and then explain what happens.
 
 ### Test Case
 We consider a simple two port network with 3 components. A resistor, an inductor and a capacitor.
@@ -32,7 +32,7 @@ for i in sweep.iterate():
 
 ```
 Lets consider what happens here.
-First we create a `ParameterSweep` object which will manage the proper initialization and sweeping of the parameter sweep. Then we create `Param` objects for each parameter. `Param` Inherits from `SimValue` and can be called to 'request' a value for some parameter as a function of frequency. The method `Param.lin(...)` is essentially a alternative constructor equivalent to `hv.Param(np.linspace(start,stop,N))`. 
+First we create a `ParameterSweep` object which will manage the proper initialization and sweeping of the parameter sweep. Then we create `Param` objects for each parameter. `Param` Inherits from `SimParam` and can be called to 'request' a value for some parameter as a function of frequency. The method `Param.lin(...)` is essentially a alternative constructor equivalent to `hv.Param(np.linspace(start,stop,N))`. 
 After creating the `Param` objects we pass them to the parameter sweep object using the `.add_dimension(*Params)` method. This appends the sweep variables to the same dimension. Each `Param` object in the dimension argument must have the same size.
 
 After passing the parameters we use the `.iterate()` method of the `ParameterSweep` class to initiate the parameter sweep. The iterator method will set the `Param` sweep values under water upon each iteration. Underwater it uses the `.set_index(i)` method and `initialize()` on the `Param` object to choose which parameter index is used and then initializes the final value under water.
