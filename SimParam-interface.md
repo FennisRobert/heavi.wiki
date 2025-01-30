@@ -74,7 +74,7 @@ Implementing the negative method is very important for proper functioning of hea
 
 ```python
 
-    def negative(self) -> SimValue:
+    def negative(self) -> SimParam:
         return Function(lambda f: -self(f))
 ```
 
