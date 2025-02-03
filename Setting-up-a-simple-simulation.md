@@ -20,9 +20,9 @@ You can add a source to your simulation using the `.terminal()` method of the mo
 ```python
 my_terminal = mymodel.terminal(node1, 50)
 ```
-Additionally it might be more convenient for you to create a node directly with the terminal using the `.port()` method.
+Additionally it might be more convenient for you to create a node directly with the terminal using the `.new_port()` method.
 ```python
-my_port_node = mymodel.port(50)
+my_port_node = mymodel.new_port(50)
 ```
 The port method will automatically create a new node and return that for you to start connecting things to.
 Terminals will by default connect the other potential to the common ground node `mymodel.gnd` which is automatically generated. You can also specify another node as reference voltage using the `gnd=` keyword argument.
@@ -61,11 +61,11 @@ You can simply pass these functions and component values. Underwater, heavi will
 
 ## Running Simulations
 
-After setting up a simulation you can simply run the simulation using the `.run_sparameter_analysis()` method by passing a frequency array as your argument.
+After setting up a simulation you can simply run the simulation using the `.run()` method by passing a frequency array as your argument.
 
 ```python
 f = np.linspace(1e9,10e9,1001)
-Sparams = model.run_sparameter_analysis(f)
+Sparams = model.run(f)
 ```
 __important:__ *Running an S-parameter analysis for the first time after installing takes a lot of time because the simulation code must first compile the solver using Numba. After the first time, the compiled function is cached which will then go much much faster.*
 
