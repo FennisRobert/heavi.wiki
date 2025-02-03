@@ -18,8 +18,8 @@ Cs = hv.Param.lin(1e-12,2e-12,20)
 sweep.add_dimension(Rs,Ls)
 sweep.add_dimension(Cs)
 
-nin = M.port(50)
-nout = M.port(50)
+nin = M.new_port(50)
+nout = M.new_port(50)
 
 nmid = M.node()
 
@@ -28,7 +28,7 @@ M.inductor(nmid,nout,Ls)
 M.capacitor(M.gnd,nmid,Cs)
 
 for i in sweep.iterate():
-    Sparameters = M.run_sparameter_analysis(f)
+    Sparameters = M.run(f)
 
 ```
 Lets consider what happens here.
