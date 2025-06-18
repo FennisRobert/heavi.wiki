@@ -12,11 +12,8 @@ M = hv.Model()
 f = hv.frange(1e9,2e9,1001)
 
 sweep = hv.ParameterSweep()
-Rs = hv.Param.lin(50,100,10)
-Ls = hv.Param.lin(1e-9,5e-9,10)
-Cs = hv.Param.lin(1e-12,2e-12,20)
-sweep.add_dimension(Rs,Ls)
-sweep.add_dimension(Cs)
+Rs, Ls = hv.Param.lin(50,100).lin(1e-9,5e-9).add(10)
+Cs = hv.Param.lin(1e-12,2e-12).add(20)
 
 nin = M.new_port(50)
 nout = M.new_port(50)
@@ -29,30 +26,22 @@ M.capacitor(M.gnd,nmid,Cs)
 
 for i in sweep.iterate():
     Sparameters = M.run(f)
+    sweep.submit(Sparameters,f)
 
+MdimSparam = sweep.generate_mdim()
 ```
 Lets consider what happens here.
-First we create a `ParameterSweep` object which will manage the proper initialization and sweeping of the parameter sweep. Then we create `Param` objects for each parameter. `Param` Inherits from `SimParam` and can be called to 'request' a value for some parameter as a function of frequency. The method `Param.lin(...)` is essentially a alternative constructor equivalent to `hv.Param(np.linspace(start,stop,N))`. 
-After creating the `Param` objects we pass them to the parameter sweep object using the `.add_dimension(*Params)` method. This appends the sweep variables to the same dimension. Each `Param` object in the dimension argument must have the same size.
+First we create a `ParameterSweep` object which will manage the proper initialization and sweeping of the parameter sweep. Then we create `Param` objects for each parameter. `Param` Inherits from `SimParam` and can be called to 'request' a value for some parameter as a function of frequency. The method `Param.lin(start,stop).add(N)` is essentially a alternative constructor equivalent to `np.linspace(start,stop,N)`. The reason that the number of elements and the start/stop are split is because one may also want to add two parameters that are linked in the same dimension (as with the example).
 
-After passing the parameters we use the `.iterate()` method of the `ParameterSweep` class to initiate the parameter sweep. The iterator method will set the `Param` sweep values under water upon each iteration. Underwater it uses the `.set_index(i)` method and `initialize()` on the `Param` object to choose which parameter index is used and then initializes the final value under water.
+After creating the parameters we use the `.iterate()` method of the `ParameterSweep` class to initiate the parameter sweep. The iterator method will set the `Param` sweep values under water upon each iteration. Underwater it uses the `.set_index(i)` method and `initialize()` on the `Param` object to choose which parameter index is used and then initializes the final value under water.
 
-### Method Chaining
-The `ParameterSweep` class also has a convenience method for generating Param objects. For the above example the following would be equivalent.
+After the sweep is done we can submit the resultant S-parameters plus the frequency axis to the sweep parameter. If we do this we may use the `.generate_mdim()` function to generate a multi dimensional S-parameter class object. In this object we can do two things.
+First we will now have S-parameter data over multiple axis. For example, an NxM sweep will return an S11 that is of shape `(N,M,Nfreqs)`. 
+
+Second we can interpolate along different axis dimensions. For example, in a 1 dimensional sweep we may look at our Sparameter at a given frequency point as following:
 
 ```python
-
-# Initialize sweep
-sweep = hv.ParameterSweep()
-
-# Method 1.
-Rs = hv.Param.lin(50,100,10)
-Ls = hv.Param.lin(1e-9,5e-9,10)
-sweep.add_dimension(Rs,Ls)
-
-# or Method 2
-
-Rs, Ls = sweep.lin(50,100).lin(1e-9,5e-9).add(10)
-
+var_axis = np.linspace(val1, val2, 201)
+S11_var = SMdim.intS(1,1)(var_axis, 3e9)
 ```
-What this notation does is define two linear sweep ranges from some start to end value and then adds them as a dimension in 10 steps. 
+This will interpolate along the first axis at frequency 3GHz.
